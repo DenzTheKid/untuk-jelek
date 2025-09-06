@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Woy Vian</title>
+<style>
+  :root{
+    --bg1:#0f0c29;
+    --bg2:#302b63;
+    --bg3:#24243e;
+    --accent:#ff4d6d;
+    --accent-2:#ffd6e0;
+    --text-1:#ffffff;
+    --glow:#ff86a5;
+  }
+
+  /* Reset ringan */
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2) 40%,var(--bg3));
+    overflow:hidden;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  }
+
+  /* Container utama */
+  .card{
+    position:relative;
+    padding:4rem 6rem;
+    border-radius:2rem;
+    backdrop-filter: blur(6px);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.35),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  /* Teks utama */
+  h1{
+    font-size: clamp(2rem, 4vw + 1rem, 5rem);
+    line-height:1.1;
+    text-align:center;
+    letter-spacing: .5px;
+    color:var(--text-1);
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.25),
+      0 0 22px var(--glow);
+  }
+
+  .highlight{
+    position:relative;
+    display:inline-block;
+    padding: .1em .25em;
+    border-radius:.5rem;
+    background: linear-gradient(90deg, rgba(255,77,109,.15), rgba(255,77,109,.05));
+    box-shadow: 0 0 0 2px rgba(255,77,109,.15) inset;
+  }
+
+  /* Subteks kecil */
+  .sub{
+    margin-top:.75rem;
+    text-align:center;
+    font-size:clamp(.9rem,1.2vw,1.1rem);
+    color:rgba(255,255,255,.75);
+  }
+
+  /* Hiasan love bertaburan */
+  .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+  }
+
+  /* Bentuk heart murni CSS */
+  .heart{
+    --x: 50%;
+    --size: 18px;
+    --delay: 0s;
+    --dur: 12s;
+    position:absolute;
+    left:var(--x);
+    bottom:-10vh;
+    width:var(--size);
+    height:var(--size);
+    transform: rotate(-45deg);
+    animation: float var(--dur) linear infinite;
+    animation-delay: var(--delay);
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.35));
+  }
+  .heart::before,
+  .heart::after{
+    content:"";
+    position:absolute;
+    width:var(--size);
+    height:var(--size);
+    background: radial-gradient(circle at 35% 35%, var(--accent-2), var(--accent) 60%);
+    border-radius:50%;
+  }
+  .heart::before{
+    top:-50%;
+    left:0;
+  }
+  .heart::after{
+    left:50%;
+    top:0;
+  }
+
+  /* Variasi kecil */
+  .heart.small { --size: 12px; --dur: 10s; opacity:.9; }
+  .heart.big   { --size: 26px; --dur: 14s; opacity:.85; }
+
+  @keyframes float{
+    0%{
+      transform: translateY(0) rotate(-45deg) scale(1);
+      opacity:.0;
+    }
+    8%{ opacity:.95; }
+    100%{
+      transform: translateY(-120vh) rotate(-45deg) scale(1.12);
+      opacity:0;
+    }
+  }
+
+  /* Glow ring halus di belakang kartu */
+  .ring{
+    position:absolute;
+    inset:-25%;
+    background:
+      radial-gradient(60% 60% at 50% 50%, rgba(255,90,120,.18), transparent 70%);
+    z-index:-1;
+  }
+
+  /* Tombol kecil (opsional) */
+  .badge{
+    position:absolute;
+    top:12px; right:14px;
+    font-size:.8rem;
+    padding:.35rem .6rem;
+    color:#fff;
+    background:rgba(255,77,109,.22);
+    border:1px solid rgba(255,77,109,.35);
+    border-radius:999px;
+    letter-spacing:.2px;
+    user-select:none;
+  }
+
+  /* Responsif: padding mengecil */
+  @media (max-width: 520px){
+    .card{ padding:2.5rem 1.6rem }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Layer love -->
+  <div class="hearts">
+    <div class="heart big"   style="--x:10%; --delay:.2s;"></div>
+    <div class="heart"       style="--x:18%; --delay:1.5s;"></div>
+    <div class="heart small" style="--x:26%; --delay:.9s;"></div>
+    <div class="heart"       style="--x:34%; --delay:2.4s;"></div>
+    <div class="heart big"   style="--x:42%; --delay:.6s;"></div>
+    <div class="heart small" style="--x:50%; --delay:1.1s;"></div>
+    <div class="heart"       style="--x:58%; --delay:2.8s;"></div>
+    <div class="heart small" style="--x:66%; --delay:.4s;"></div>
+    <div class="heart big"   style="--x:74%; --delay:1.9s;"></div>
+    <div class="heart"       style="--x:82%; --delay:.7s;"></div>
+    <div class="heart small" style="--x:88%; --delay:2.1s;"></div>
+    <div class="heart"       style="--x:94%; --delay:1.3s;"></div>
+  </div>
+
+  <!-- Kartu & teks -->
+  <div class="card" role="group" aria-label="Pesan">
+    <span class="badge">💗 love mode</span>
+    <div class="ring" aria-hidden="true"></div>
+    <h1>
+      <span class="highlight">woy vian kontol</span>
+    </h1>
+    <p class="sub">*beliin gw lontong bangsatttt*</p>
+  </div>
+
+</body>
+</html>
